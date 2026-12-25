@@ -24,7 +24,7 @@ ElasticSearch API: [Multi-Search API Documentation](https://www.elastic.co/guide
 
 ## Unified Search
 
-When you search multiple indexes with the same query, the "/es/_search" and "/es/_msearch" APIs will calculate scores for each indexes separately. This means you cannot simply sort the results from multiple indexes by relevance. This is inconvenient in some use cases. For example, in Seafile, we create an index for each library. When we search a query for all accessible libraries, it's necesary to sort all results from all libraries based on unified scores.
+When you search multiple indexes with the same query, the "/es/_search" and "/es/_msearch" APIs will calculate scores for each index separately. This means you cannot simply sort the results from multiple indexes by relevance. This is inconvenient in some use cases. For example, in Seafile, we create an index for each library. When we search a query for all accessible libraries, it's necessary to sort all results from all libraries based on unified scores.
 
 To support such scenarios, we provide a unified search API. Please note that the query for each index should be the same except for [filters](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-filter-context.html#filter-context).
 

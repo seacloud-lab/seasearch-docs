@@ -67,7 +67,7 @@ GSE will load the dictionary and stop words from this path and use the user-defi
 
 
 !!! tip
-    After enabling Chinese Analyzer, you have to restart the service to enable changing:
+    After enabling Chinese Analyzer, you have to restart the service to apply the changes:
 
     ```sh
     docker compose down

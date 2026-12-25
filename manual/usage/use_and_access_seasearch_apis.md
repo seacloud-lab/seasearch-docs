@@ -2,7 +2,7 @@
 
 This document briefly describes how to use SeaSearch services through SeaSearch APIs. We usually recommend using **regular users** to perform document indexing and search operations. Therefore, this document will cover the following contents:
 
-- How to get an authorization token (auth token, therafter)
+- How to get an authorization token (auth token, thereafter)
 
 - How to create regular users using an administrator account
 
@@ -29,11 +29,11 @@ headers = {
 
 ## Create a role for the regular user
 
-In this case, we will create a role names `regular_user` with permissions ***index***, ***document*** and ***search*** for the regular users in SeaSearch system. You can send a **POST** request to `/api/role` to create a role, i.e.,:
+In this case, we will create a role named `regular_user` with permissions ***index***, ***document*** and ***search*** for the regular users in SeaSearch system. You can send a **POST** request to `/api/role` to create a role, i.e.,:
 
 ```sh
 curl -X 'POST' \
-'https://seasearch.exmaple.com/api/role' \
+'https://seasearch.example.com/api/role' \
 -H 'accept: application/json' \
 -H 'authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ=' \
 -H 'Content-Type: application/json' \
@@ -65,11 +65,11 @@ Example response if the role with id `regular_user` creates successfully
 
     In SeaSearch, user permissions are divided by roles. Administrators (especially those generated during initialization) usually have the highest permissions (i.e., they can access all APIs). These permissions mainly involve the permission for the following operations:
 
-    - **auth** (user opearations)
+    - **auth** (user operations)
     - **index**
     - **search**
     - **document**
-    - **elastic** (Elasitc data flow operations)
+    - **elastic** (Elastic data flow operations)
 
     You can send a **GET** request to `/api/permissions` to list all permissions
 
@@ -90,7 +90,7 @@ curl -X 'POST' \
 }'
 ```
 
-After submitting a **POST** to `/api/user`, you will recive a response
+After submitting a **POST** to `/api/user`, you will receive a response
 
 ```json
 {
@@ -113,7 +113,7 @@ Here we will take regular users creating, using and deleting an index as example
 
 ### Create an index
 
-You can create an index by **PUT `/Index_name`** with related settings, for exmaple (we assume the index name is `index_1`):
+You can create an index by **PUT `/Index_name`** with related settings, for example (we assume the index name is `index_1`):
 
 ```sh
 curl -X 'POST' \
@@ -143,7 +143,7 @@ Example response if index `index_1` creates successfully
 
 ### Create a document
 
-You can create a document by sending a **POST** request to `/es/<your index name>/_doc`. For example, we add a book names *Snow Crash* by the author *Neal Stephenson*:
+You can create a document by sending a **POST** request to `/es/<your index name>/_doc`. For example, we add a book named *Snow Crash* by the author *Neal Stephenson*:
 
 ```sh
 curl -X 'POST' \
@@ -235,7 +235,7 @@ curl -X 'DELETE' \
   -H 'authorization: Basic cnVfdXNlcm5hbWU6cnVfcGFzc3dvcmQ='
 ```
 
-and a reponse with ***deleted*** message will recive if the document deletes successfully:
+and a response with ***deleted*** message will be received if the document is deleted successfully:
 
 ```js
 {
@@ -256,7 +256,7 @@ curl -X 'DELETE' \
   -H 'authorization: Basic cnVfdXNlcm5hbWU6cnVfcGFzc3dvcmQ='
 ```
 
-and you will recive the following message after the index has been deleted:
+and you will receive the following message after the index has been deleted:
 
 ```json
 {

@@ -31,7 +31,7 @@ If you have a lot of data, copying the whole data directory would take long. You
 rsync -az /opt/seasearch /backup/data/
 ```
 
-This command backup the data directory to `/backup/data/seasearch`.
+This command backs up the data directory to `/backup/data/seasearch`.
 
 ### Backup strategy for object storage
 
@@ -61,5 +61,5 @@ cp -R /backup/data/seasearch-2025-01-18-14-35-45/ /opt/seasearch
 Simply copy the backup file to `/opt/seasearch/` and rename it to `_metadata.bolt`:
 
 ```
-cp /backup/data/seasearch-metadata.bolt.2025-01-18-14-35-45 /opt/seaserch/_metadata.bolt
+cp /backup/data/seasearch-metadata.bolt.2025-01-18-14-35-45 /opt/seasearch/_metadata.bolt
 ```
