@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../media/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1613,7 +1613,7 @@
 <p>This document briefly describes how to use SeaSearch services through SeaSearch APIs. We usually recommend using <strong>regular users</strong> to perform document indexing and search operations. Therefore, this document will cover the following contents:</p>
 <ul>
 <li>
-<p>How to get an authorization token (auth token, therafter)</p>
+<p>How to get an authorization token (auth token, thereafter)</p>
 </li>
 <li>
 <p>How to create regular users using an administrator account</p>
@@ -1634,9 +1634,9 @@
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="create-a-role-for-the-regular-user">Create a role for the regular user<a class="headerlink" href="#create-a-role-for-the-regular-user" title="Permanent link">&para;</a></h2>
-<p>In this case, we will create a role names <code>regular_user</code> with permissions <strong><em>index</em></strong>, <strong><em>document</em></strong> and <strong><em>search</em></strong> for the regular users in SeaSearch system. You can send a <strong>POST</strong> request to <code>/api/role</code> to create a role, i.e.,:</p>
+<p>In this case, we will create a role named <code>regular_user</code> with permissions <strong><em>index</em></strong>, <strong><em>document</em></strong> and <strong><em>search</em></strong> for the regular users in SeaSearch system. You can send a <strong>POST</strong> request to <code>/api/role</code> to create a role, i.e.,:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span><span class="s1">'POST'</span><span class="w"> </span><span class="se">\</span>
-<span class="s1">'https://seasearch.exmaple.com/api/role'</span><span class="w"> </span><span class="se">\</span>
+<span class="s1">'https://seasearch.example.com/api/role'</span><span class="w"> </span><span class="se">\</span>
 -H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
 -H<span class="w"> </span><span class="s1">'authorization: Basic dXNlcm5hbWU6cGFzc3dvcmQ='</span><span class="w"> </span><span class="se">\</span>
 -H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
@@ -1664,11 +1664,11 @@
 <p class="admonition-title">About SeaSearch APIs permissions</p>
 <p>In SeaSearch, user permissions are divided by roles. Administrators (especially those generated during initialization) usually have the highest permissions (i.e., they can access all APIs). These permissions mainly involve the permission for the following operations:</p>
 <ul>
-<li><strong>auth</strong> (user opearations)</li>
+<li><strong>auth</strong> (user operations)</li>
 <li><strong>index</strong></li>
 <li><strong>search</strong></li>
 <li><strong>document</strong></li>
-<li><strong>elastic</strong> (Elasitc data flow operations)</li>
+<li><strong>elastic</strong> (Elastic data flow operations)</li>
 </ul>
 <p>You can send a <strong>GET</strong> request to <code>/api/permissions</code> to list all permissions</p>
 </div>
@@ -1685,7 +1685,7 @@
 <span class="s1">  "role": "regular_user"</span>
 <span class="s1">}'</span>
 </code></pre></div>
-<p>After submitting a <strong>POST</strong> to <code>/api/user</code>, you will recive a response</p>
+<p>After submitting a <strong>POST</strong> to <code>/api/user</code>, you will receive a response</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ru_username"</span>
@@ -1698,7 +1698,7 @@ bmV3dXNlcm5hbWU6Q29tcGxleHBhc3MjMTIz
 </code></pre></div>
 <p>Here we will take regular users creating, using and deleting an index as examples, for the whole descriptions of SeaSearch APIs, please refer to <a href="../../api/overview/">here</a>.</p>
 <h3 id="create-an-index">Create an index<a class="headerlink" href="#create-an-index" title="Permanent link">&para;</a></h3>
-<p>You can create an index by <strong>PUT <code>/Index_name</code></strong> with related settings, for exmaple (we assume the index name is <code>index_1</code>):</p>
+<p>You can create an index by <strong>PUT <code>/Index_name</code></strong> with related settings, for example (we assume the index name is <code>index_1</code>):</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span><span class="s1">'POST'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s1">'http://&lt;your IP&gt;:4080/es/index_1'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
@@ -1721,7 +1721,7 @@ bmV3dXNlcm5hbWU6Q29tcGxleHBhc3MjMTIz
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="create-a-document">Create a document<a class="headerlink" href="#create-a-document" title="Permanent link">&para;</a></h3>
-<p>You can create a document by sending a <strong>POST</strong> request to <code>/es/&lt;your index name&gt;/_doc</code>. For example, we add a book names <em>Snow Crash</em> by the author <em>Neal Stephenson</em>:</p>
+<p>You can create a document by sending a <strong>POST</strong> request to <code>/es/&lt;your index name&gt;/_doc</code>. For example, we add a book named <em>Snow Crash</em> by the author <em>Neal Stephenson</em>:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-X<span class="w"> </span><span class="s1">'POST'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s1">'http://&lt;your IP&gt;:4080/es/index_1/_doc'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
@@ -1795,7 +1795,7 @@ bmV3dXNlcm5hbWU6Q29tcGxleHBhc3MjMTIz
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'authorization: Basic cnVfdXNlcm5hbWU6cnVfcGFzc3dvcmQ='</span>
 </code></pre></div>
-<p>and a reponse with <strong><em>deleted</em></strong> message will recive if the document deletes successfully:</p>
+<p>and a response with <strong><em>deleted</em></strong> message will be received if the document is deleted successfully:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="s2">"message"</span><span class="o">:</span><span class="w"> </span><span class="s2">"deleted"</span><span class="p">,</span>
 <span class="w">  </span><span class="s2">"index"</span><span class="o">:</span><span class="w"> </span><span class="s2">"index_1"</span><span class="p">,</span>
@@ -1809,7 +1809,7 @@ bmV3dXNlcm5hbWU6Q29tcGxleHBhc3MjMTIz
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'accept: application/json'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-H<span class="w"> </span><span class="s1">'authorization: Basic cnVfdXNlcm5hbWU6cnVfcGFzc3dvcmQ='</span>
 </code></pre></div>
-<p>and you will recive the following message after the index has been deleted:</p>
+<p>and you will receive the following message after the index has been deleted:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deleted"</span>
 <span class="p">}</span>
@@ -1933,10 +1933,10 @@ bmV3dXNlcm5hbWU6Q29tcGxleHBhc3MjMTIz
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.tracking", "navigation.sections", "navigation.tabs", "navigation.top", "search.suggest", "search.highlight", "search.share", "math", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "navigation.tracking", "navigation.sections", "navigation.tabs", "navigation.top", "search.suggest", "search.highlight", "search.share", "math", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
