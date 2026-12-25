@@ -1,6 +1,6 @@
 # Deploy SeaSearch in single node
 
-This document provides step by step guild for deploying SeaSearch using Docker.
+This document provides a step by step guide for deploying SeaSearch using Docker.
 
 ## Getting started
 
@@ -42,10 +42,10 @@ INIT_SS_ADMIN_PASSWORD=<admin-password>
 
 ## Start the service
 
-Start the service use the following command:
+Start the service using the following command:
 
 ```shell
 docker-compose up -d
 ```
 
-Then you can access SeaSearch server with related [APIs](../api/overview.md). Finally, you can remove the initial admin account informations in `.env` (e.g., `INIT_SS_ADMIN_USER`, `INIT_SS_ADMIN_PASSWORD`), which are only used in the SeaSearch initialization progress. (Make sure **you have recorded it somewhere else in case you forget the password**.)
+Then you can access SeaSearch server with related [APIs](../api/overview.md). Finally, you can remove the initial admin account information in `.env` (e.g., `INIT_SS_ADMIN_USER`, `INIT_SS_ADMIN_PASSWORD`), which are only used in the SeaSearch initialization process. (Make sure **you have recorded it somewhere else in case you forget the password**.)
